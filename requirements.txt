@@ -1,0 +1,5 @@
+# QSP_Beta_AF — runtime dependencies (tested versions in parentheses)
+numpy>=1.24        # (tested: 1.26.4)
+scipy>=1.10        # (tested: 1.15.3) — scipy.stats.qmc for Latin-hypercube sampling
+matplotlib>=3.7    # (tested: 3.10.8)
+pandas>=1.5        # (tested: 2.x) — used in detailed comparison/analysis scripts

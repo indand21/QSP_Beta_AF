@@ -1,0 +1,44 @@
+flowchart TD
+    D["Beta-blocker dose<br/>carvedilol · bisoprolol · metoprolol<br/>propranolol · esmolol"]
+    S["Pathophysiological state<br/>thyrotoxic · HFrEF · post-operative"]
+
+    D --> M1["<b>Module 1</b><br/>Pharmacokinetics<br/>(multiple dosing / IV)"]
+    M1 --> M2["<b>Module 2</b><br/>Receptor binding<br/>β1 · β2 · α1"]
+    M2 --> M3["<b>Module 3</b><br/>cAMP / PKA signaling"]
+    M3 --> M4["<b>Module 4</b><br/>HCN / If → heart rate"]
+    M2 --> M6["<b>Module 6</b><br/>α1–IP3 → Ca2+ release"]
+
+    S --> M5["<b>Module 5</b><br/>Oxidative stress<br/>NOX2 / ROS"]
+    S --> M7["<b>Module 7</b><br/>Inflammation<br/>NF-κB · NLRP3 · cytokines · neutrophils"]
+    M5 <-->|"ROS–inflammation<br/>feedback loop"| M7
+
+    M3 --> M8["<b>Module 8</b><br/>RyR2 / SR Ca2+ leak"]
+    M5 --> M8
+    M6 --> M8
+    M7 --> M8
+
+    M4 --> M9["<b>Module 9</b><br/>DAD risk"]
+    M6 --> M9
+    M8 --> M9
+    M7 --> M9
+
+    M4 --> M10["<b>Module 10</b><br/>Atrial electrophysiology<br/>APD · ERP · CV · wavelength"]
+    M5 --> M10
+    M7 --> M10
+
+    M9 --> M11["<b>Module 11</b><br/>AF Protection Index"]
+    M10 --> M11
+    M7 -->|"inflammation<br/>penalty"| M11
+
+    D --> M12["<b>Module 12</b><br/>Safety endpoints<br/>bradycardia · hypotension · bronchospasm · CNS · AV block"]
+    M2 --> M12
+    M4 --> M12
+
+    classDef inp fill:#e8eef9,stroke:#34495e,stroke-width:1px,color:#1a1a1a;
+    classDef sig fill:#eef6ff,stroke:#2c6fbb,stroke-width:1px,color:#1a1a1a;
+    classDef inflam fill:#fdeaea,stroke:#c0392b,stroke-width:1px,color:#1a1a1a;
+    classDef out fill:#e7f6ec,stroke:#27923c,stroke-width:1.5px,color:#1a1a1a;
+    class D,S inp;
+    class M1,M2,M3,M4,M6,M8,M9,M10 sig;
+    class M5,M7 inflam;
+    class M11,M12 out;
