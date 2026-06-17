@@ -42,6 +42,7 @@ generate_timecourse_plots.py     Condition time-course figures
 generate_detailed_comparison.py  Detailed drug/state comparison tables
 analyze_mechanistic_breakdown.py Mechanistic decomposition analysis
 shapley_decomposition.py         Order-independent (Shapley) mechanistic decomposition
+geo_validation/                  External transcriptomic validation (GEO reanalysis)
 gsa_inflammation.py              Global sensitivity analysis (Latin-hypercube + PRCC)
 oat_sensitivity.py               Local one-at-a-time (±20%) sensitivity (tornado)
 make_gsa_figures.py              GSA figures (PRCC tornado, advantage distributions)
@@ -92,6 +93,11 @@ python oat_sensitivity.py
 # 4b. Order-independent (Shapley) mechanistic decomposition (prints per-state shares;
 #     quantifies the order-dependence of the sequential Table-4 decomposition)
 python shapley_decomposition.py
+
+# 4c. External transcriptomic validation: reanalyse public human-atrial GEO datasets
+#     for the inflammatory gene set (downloads from GEO on first run; needs internet)
+python geo_validation/geo_de.py        # chronic AF: GSE41177/GSE79768/GSE115574
+python geo_validation/geo_de_poaf.py   # post-operative AF: GSE62871
 
 # 5. Figures (written to figures/)
 python make_gsa_figures.py

@@ -13,6 +13,9 @@ timecourse_*.png
 # Raw GSA sample arrays (regenerable via gsa_inflammation.py, fixed seed)
 gsa_outputs/samples_*.npz
 
+# Downloaded GEO matrices/annotations (regenerable on run; large)
+geo_validation/raw/
+
 # OS / editor
 .DS_Store
 Thumbs.db
