@@ -41,6 +41,7 @@ generate_manuscript_figures.py   Result figures (AF protection, decomposition, e
 generate_timecourse_plots.py     Condition time-course figures
 generate_detailed_comparison.py  Detailed drug/state comparison tables
 analyze_mechanistic_breakdown.py Mechanistic decomposition analysis
+shapley_decomposition.py         Order-independent (Shapley) mechanistic decomposition
 gsa_inflammation.py              Global sensitivity analysis (Latin-hypercube + PRCC)
 oat_sensitivity.py               Local one-at-a-time (±20%) sensitivity (tornado)
 make_gsa_figures.py              GSA figures (PRCC tornado, advantage distributions)
@@ -87,6 +88,10 @@ python gsa_inflammation.py --n 2000 --lo 0.2 --hi 1.8 --tag stress80
 
 # 4. Local one-at-a-time (+/-20%) sensitivity tornado plots -> figures/
 python oat_sensitivity.py
+
+# 4b. Order-independent (Shapley) mechanistic decomposition (prints per-state shares;
+#     quantifies the order-dependence of the sequential Table-4 decomposition)
+python shapley_decomposition.py
 
 # 5. Figures (written to figures/)
 python make_gsa_figures.py
