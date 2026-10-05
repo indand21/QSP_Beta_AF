@@ -1,6 +1,14 @@
 """
-Mechanistic Breakdown Analysis for QSP Model V4.0
-Analyzes carvedilol's multi-pathway advantage in detail
+Mechanistic Breakdown Analysis for QSP Model V4.3
+Analyzes carvedilol's multi-pathway advantage in detail (post-operative AF).
+
+The sequential decomposition (beta -> alpha1 -> antioxidant -> anti-inflammatory) is
+evaluated at the condition-specific endpoint (72 h for post-operative AF), and each
+step is expressed as a share of the total drug-attributable benefit (full index minus
+untreated baseline). This is the basis of manuscript Table 3 and Figure 4; the
+canonical values for all three states are in consistent_outputs.txt
+(regenerate_consistent_outputs.py), and the order-independent version is in
+shapley_decomposition.py.
 """
 
 import numpy as np
@@ -18,6 +26,7 @@ def analyze_carvedilol_mechanisms():
     
     # Focus on Post-Operative AF (most extreme inflammation)
     state = STATES['postop']
+    t_end = state.simulation_duration_h  # condition-specific endpoint (72 h)
     
     # 1. Baseline (no drug)
     print("\n1. BASELINE (No Drug) - Post-Operative AF State:")
@@ -31,7 +40,7 @@ def analyze_carvedilol_mechanisms():
     
     model_baseline = QSPModelV4(no_drug, state)
     model_baseline.run_simulation()
-    baseline_summary = model_baseline.get_summary_at_time(4.0)
+    baseline_summary = model_baseline.get_summary_at_time(t_end)
     
     print(f"  AF Protection Index: {baseline_summary['af_protection_index']:.3f}")
     print(f"  Inflammation Score: {baseline_summary['inflammation_score']:.2f}")
@@ -51,7 +60,7 @@ def analyze_carvedilol_mechanisms():
     
     model_beta = QSPModelV4(beta_only, state)
     model_beta.run_simulation()
-    beta_summary = model_beta.get_summary_at_time(4.0)
+    beta_summary = model_beta.get_summary_at_time(t_end)
     
     print(f"  AF Protection Index: {beta_summary['af_protection_index']:.3f}")
     print(f"  Improvement vs Baseline: {(beta_summary['af_protection_index']/baseline_summary['af_protection_index']-1)*100:+.1f}%")
@@ -69,7 +78,7 @@ def analyze_carvedilol_mechanisms():
     
     model_beta_alpha = QSPModelV4(beta_alpha, state)
     model_beta_alpha.run_simulation()
-    ba_summary = model_beta_alpha.get_summary_at_time(4.0)
+    ba_summary = model_beta_alpha.get_summary_at_time(t_end)
     
     print(f"  AF Protection Index: {ba_summary['af_protection_index']:.3f}")
     print(f"  Incremental Contribution: {(ba_summary['af_protection_index']-beta_summary['af_protection_index'])/beta_summary['af_protection_index']*100:+.1f}%")
@@ -88,7 +97,7 @@ def analyze_carvedilol_mechanisms():
     
     model_baa = QSPModelV4(beta_alpha_ao, state)
     model_baa.run_simulation()
-    baa_summary = model_baa.get_summary_at_time(4.0)
+    baa_summary = model_baa.get_summary_at_time(t_end)
     
     print(f"  AF Protection Index: {baa_summary['af_protection_index']:.3f}")
     print(f"  Incremental Contribution: {(baa_summary['af_protection_index']-ba_summary['af_protection_index'])/ba_summary['af_protection_index']*100:+.1f}%")
@@ -99,14 +108,14 @@ def analyze_carvedilol_mechanisms():
     
     model_carv = QSPModelV4(DRUGS['carvedilol'], state)
     model_carv.run_simulation()
-    carv_summary = model_carv.get_summary_at_time(4.0)
+    carv_summary = model_carv.get_summary_at_time(t_end)
     
     print(f"  AF Protection Index: {carv_summary['af_protection_index']:.3f}")
     print(f"  Incremental Contribution: {(carv_summary['af_protection_index']-baa_summary['af_protection_index'])/baa_summary['af_protection_index']*100:+.1f}%")
     
     # Summary table
     print("\n" + "="*100)
-    print("MECHANISTIC CONTRIBUTION SUMMARY (Post-Operative AF)")
+    print(f"MECHANISTIC CONTRIBUTION SUMMARY (Post-Operative AF, t = {t_end:.0f} h)")
     print("="*100)
     
     contributions = [

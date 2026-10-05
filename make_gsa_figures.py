@@ -3,8 +3,8 @@ Publication figures for the inflammation-parameter global sensitivity analysis.
 Reads gsa_outputs/samples_*.npz and prcc_*.csv produced by gsa_inflammation.py.
 
 Produces:
-  manuscript/figures/figureS4_gsa_prcc.png         - PRCC tornado per state
-  manuscript/figures/figureS5_gsa_advantage.png    - advantage distributions
+  figures/figureS4_gsa_prcc.png         - PRCC tornado per state
+  figures/figureS5_gsa_advantage.png    - advantage distributions
 """
 import os, csv
 import numpy as np
@@ -86,7 +86,7 @@ def figure_prcc(tag="primary", topn=12):
                  fontsize=12, fontweight="bold")
     fig.tight_layout(rect=[0, 0.03, 1, 0.94])
     out = os.path.join(FIGDIR, "figureS4_gsa_prcc.png")
-    fig.savefig(out, dpi=200, bbox_inches="tight"); plt.close(fig)
+    fig.savefig(out, dpi=300, bbox_inches="tight"); plt.close(fig)
     print("wrote", out)
 
 
@@ -125,7 +125,7 @@ def figure_advantage():
                  fontsize=12, fontweight="bold")
     fig.tight_layout(rect=[0, 0, 1, 0.92])
     out = os.path.join(FIGDIR, "figureS5_gsa_advantage.png")
-    fig.savefig(out, dpi=200, bbox_inches="tight"); plt.close(fig)
+    fig.savefig(out, dpi=300, bbox_inches="tight"); plt.close(fig)
     print("wrote", out)
 
 

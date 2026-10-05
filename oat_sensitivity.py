@@ -92,11 +92,11 @@ def main():
         summary[st] = (maxswing, rok, rtot)
         fig, ax = plt.subplots(figsize=(7.5, 5))
         tornado(st, nominal, rows, ax)
-        fig.suptitle(f"Supplementary Figure {SUPP_NUM[st]}. One-at-a-time ±20% sensitivity "
+        fig.suptitle(f"One-at-a-time ±20% sensitivity "
                      f"of carvedilol's AF Protection Index", fontsize=11, fontweight="bold")
         fig.tight_layout(rect=[0,0,1,0.95])
         out = os.path.join(FIGDIR, f"figure{SUPP_NUM[st]}_oat_{st}.png")
-        fig.savefig(out, dpi=200, bbox_inches="tight"); plt.close(fig)
+        fig.savefig(out, dpi=300, bbox_inches="tight"); plt.close(fig)
         print(f"{SUPP_NUM[st]} {st:11s}: max |swing| = {maxswing:5.1f}% | "
               f"rank preserved {rok}/{rtot} | wrote {os.path.basename(out)}")
     allmax = max(v[0] for v in summary.values())

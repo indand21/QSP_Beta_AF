@@ -1,5 +1,5 @@
 ====================================================================================================
-REGENERATED TABLE 3 - AF PROTECTION & KEY OUTCOMES AT CONDITION-SPECIFIC ENDPOINTS
+TABLE 2 - AF PROTECTION & KEY OUTCOMES AT CONDITION-SPECIFIC ENDPOINTS
 ====================================================================================================
 
 Thyrotoxic AF (6 wk)  (endpoint t=1008 h)
@@ -38,8 +38,8 @@ Propranolol      9.55    8.00    6.00    4.68    2.60      5.0%    2.64    5.00
 Esmolol         10.00    8.00    6.00    6.24    2.83      0.0%    2.91    5.00
 
 ====================================================================================================
-REGENERATED TABLE 4 - MECHANISTIC DECOMPOSITION (carvedilol, at condition endpoints)
-Percentages shown with BOTH denominators to expose the Figure-5 vs Table-4 discrepancy
+TABLE 3 - MECHANISTIC DECOMPOSITION (carvedilol, at condition endpoints)
+%incremental = share of drug-attributable benefit (Table 3, Figure 4); %of_index for reference
 ====================================================================================================
 
 Thyrotoxic AF (6 wk)  (endpoint t=1008 h)

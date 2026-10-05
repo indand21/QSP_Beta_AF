@@ -63,6 +63,9 @@ contradicts) manuscript Limitation #10.
 
 Figures: `figureS4_gsa_prcc.png` (PRCC tornado),
 `figureS5_gsa_advantage.png` (advantage distributions). Data: `gsa_outputs/`.
+Per-agent 5th–95th percentile intervals of the AF Protection Index from the same
+primary-range samples (manuscript Table 2 and the error bars in Figure 3):
+`gsa_uncertainty.py` → `gsa_outputs/gsa_uncertainty_primary.csv`.
 
 *Reproduce:* `python gsa_inflammation.py --n 2000 --lo 0.5 --hi 1.5 --tag primary`
 then `--lo 0.2 --hi 1.8 --tag stress80`, then `python make_gsa_figures.py`.

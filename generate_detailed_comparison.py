@@ -1,5 +1,12 @@
 """
-Generate detailed comparison tables for all parameters across drugs and states
+Generate detailed comparison tables for all parameters across drugs and states.
+
+These tables are an ACUTE snapshot at t = 4 h after the first dose (exploratory; the
+source of the manuscript's acute heart-rate comparison). The manuscript's primary
+outcomes are reported at the condition-specific endpoints (thyrotoxic 6 wk, HFrEF
+6 mo, post-operative 72 h); for those see regenerate_consistent_outputs.py ->
+consistent_outputs.txt. The numbered blocks below are local to this script and do
+not correspond to manuscript table numbers.
 """
 
 import numpy as np
@@ -10,7 +17,7 @@ def generate_comprehensive_comparison():
     """Generate detailed comparison tables"""
     
     print("\n" + "="*120)
-    print("COMPREHENSIVE QSP MODEL V4.0 COMPARISON")
+    print("COMPREHENSIVE QSP MODEL V4.3 COMPARISON (ACUTE, t=4h)")
     print("="*120)
     
     drug_names = ['carvedilol', 'bisoprolol', 'metoprolol', 'propranolol', 'esmolol']
@@ -30,9 +37,9 @@ def generate_comprehensive_comparison():
             all_results[state_name][drug_name] = model.get_summary_at_time(4.0)
             all_models[state_name][drug_name] = model
     
-    # Table 1: AF Protection and Overall Metrics
+    # Block 1: AF Protection and Overall Metrics
     print("\n" + "="*120)
-    print("TABLE 1: AF PROTECTION INDEX AND KEY OUTCOMES (t=4h)")
+    print("BLOCK 1: AF PROTECTION INDEX AND KEY OUTCOMES (t=4h)")
     print("="*120)
     
     for state_name in state_names:
@@ -50,9 +57,9 @@ def generate_comprehensive_comparison():
                   f"{s['inflammation_score']:>10.2f} {s['cv']:>10.3f} "
                   f"{s['wavelength']:>10.1f} {s['heart_rate']:>10.1f}")
     
-    # Table 2: Inflammation Markers
+    # Block 2: Inflammation Markers
     print("\n" + "="*120)
-    print("TABLE 2: V4.0 INFLAMMATION MARKERS (t=4h)")
+    print("BLOCK 2: INFLAMMATION MARKERS (t=4h)")
     print("="*120)
 
     for state_name in state_names:
@@ -70,9 +77,9 @@ def generate_comprehensive_comparison():
                   f"{s['il1b']:>10.2f} {s['il6']:>10.2f} {s['il10']:>10.2f} "
                   f"{s['neutrophil_infiltration']:>12.2f} {s['neutrophil_stunning']*100:>11.1f}%")
     
-    # Table 3: Mechanistic Pathways
+    # Block 3: Mechanistic Pathways
     print("\n" + "="*120)
-    print("TABLE 3: MECHANISTIC PATHWAY ACTIVITY (t=4h, Post-Operative AF)")
+    print("BLOCK 3: MECHANISTIC PATHWAY ACTIVITY (t=4h, Post-Operative AF)")
     print("="*120)
 
     state_name = 'postop'
@@ -87,9 +94,9 @@ def generate_comprehensive_comparison():
               f"{s['ryr2_dad']:>12.2f} {s['ip3r_dad']:>12.2f} "
               f"{s['total_dad_risk']:>12.2f} {s['reentry_protection']:>12.3f}")
     
-    # Table 4: Relative Improvements
+    # Block 4: Relative Improvements
     print("\n" + "="*120)
-    print("TABLE 4: RELATIVE IMPROVEMENT VS BISOPROLOL (%)")
+    print("BLOCK 4: RELATIVE IMPROVEMENT VS BISOPROLOL (%, t=4h)")
     print("="*120)
     
     print(f"\n{'Drug':<15} {'Thyrotoxic':>15} {'HFrEF':>15} {'Post-Op':>15} {'Average':>15}")
@@ -109,9 +116,9 @@ def generate_comprehensive_comparison():
               f"{improvements[drug_name][1]:>14.1f}% {improvements[drug_name][2]:>14.1f}% "
               f"{avg_improvement:>14.1f}%")
     
-    # Table 5: Drug Parameter Summary
+    # Block 5: Drug Parameter Summary
     print("\n" + "="*120)
-    print("TABLE 5: DRUG PARAMETER SUMMARY")
+    print("BLOCK 5: DRUG PARAMETER SUMMARY")
     print("="*120)
     
     print(f"\n{'Drug':<15} {'Dose':>10} {'t½ (h)':>10} {'β₁ Ki':>10} {'β₂ Ki':>10} "

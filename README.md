@@ -29,8 +29,10 @@ manuscript. (The manuscript text, tables, and figures are not included here.)
 11. AF Protection Index (primary endpoint)
 12. Mechanism-based safety endpoints (bradycardia, hypotension, bronchospasm, CNS, AV block)
 
-A schematic of the module interactions is provided in `architecture.mmd`
-(Mermaid source).
+The module interactions are drawn by `make_figure1_architecture.py` (manuscript
+Figure 1: five left-to-right stages, with the ROS–inflammation feedback loop and the
+inflammation penalty on the index highlighted); `architecture.mmd` is an equivalent
+Mermaid source for quick viewing on GitHub.
 
 ## Repository structure
 
@@ -39,8 +41,8 @@ qsp_model_v4.py                  Core QSP model (V4.3) + simulation runner
 regenerate_consistent_outputs.py Canonical results sheet -> consistent_outputs.txt
 generate_manuscript_figures.py   Result figures (AF protection, decomposition, etc.)
 generate_timecourse_plots.py     Condition time-course figures
-generate_detailed_comparison.py  Detailed drug/state comparison tables
-analyze_mechanistic_breakdown.py Mechanistic decomposition analysis
+generate_detailed_comparison.py  Acute (t = 4 h) drug/state comparison tables (exploratory)
+analyze_mechanistic_breakdown.py Step-by-step post-operative AF decomposition at 72 h
 shapley_decomposition.py         Order-independent (Shapley) mechanistic decomposition
 gsa_uncertainty.py               Per-drug 5th-95th percentile intervals of the AF Protection Index
 index_calibration.py             Illustrative logit calibration of the index onto POAF incidence
@@ -71,9 +73,31 @@ The raw Latin-hypercube sample arrays (`samples_*.npz`: `factors`, `af`, `advant
 `carv_rank`) are not committed to keep the repository lean; they are regenerated
 deterministically (fixed seed) by re-running `gsa_inflammation.py` (see below).
 
+### Manuscript display items
+
+Primary outcomes are reported at condition-specific endpoints (thyrotoxic AF 6 weeks,
+HFrEF + AF 6 months, post-operative AF 72 h). Generated figures go to `figures/`.
+
+| Manuscript item | Produced by |
+|---|---|
+| Figure 1 (model architecture) | `make_figure1_architecture.py` → `figure1_architecture.png` |
+| Figure 2 (post-operative AF time course) | `generate_timecourse_plots.py` → `timecourse_postop_72h.png` |
+| Figures 3–7 (AF protection with GSA intervals, decomposition, inflammatory markers, neutrophil stunning, ROS) | `generate_manuscript_figures.py` → `figure3_*.png` … `figure7_*.png` |
+| Table 2 (AF Protection Index and key outcomes) | `regenerate_consistent_outputs.py` → `consistent_outputs.txt`; intervals from `gsa_uncertainty.py` |
+| Table 3 (mechanistic decomposition) | `regenerate_consistent_outputs.py` → `consistent_outputs.txt` |
+| Supplementary Figures S1–S3 (one-at-a-time sensitivity) | `oat_sensitivity.py` |
+| Supplementary Figures S4–S5 (GSA PRCC, advantage distributions) | `make_gsa_figures.py` |
+| Supplementary Figures S6–S7 (thyrotoxic, HFrEF time courses) | `generate_timecourse_plots.py` |
+| Supplementary Figure S8 (DAD risk components) | `generate_manuscript_figures.py` |
+| Supplementary Table S4 (Shapley decomposition) | `shapley_decomposition.py` |
+| Supplementary Table S5 (transcriptomic validation) | `geo_validation/geo_de.py`, `geo_validation/geo_de_poaf.py` |
+| Supplementary Table S6 (post-operative AF index at 4/24/48/72 h) | `qsp_model_v4.py` (condition-specific time-point printout) |
+| Supplementary Table S7 (post-operative cytokine profile) | `regenerate_consistent_outputs.py` (inflammation-marker block) |
+| Supplementary Table S11 (illustrative index calibration) | `index_calibration.py` |
+
 ## Requirements
 
-Python 3.11+ and:
+Python 3.11+ (tested with 3.12) and:
 
 ```
 pip install -r requirements.txt
@@ -99,8 +123,9 @@ python gsa_inflammation.py --n 2000 --lo 0.2 --hi 1.8 --tag stress80
 python oat_sensitivity.py
 
 # 4b. Order-independent (Shapley) mechanistic decomposition (prints per-state shares;
-#     quantifies the order-dependence of the sequential Table-4 decomposition)
+#     quantifies the order-dependence of the sequential decomposition in Table 3)
 python shapley_decomposition.py
+python analyze_mechanistic_breakdown.py   # step-by-step view of the same decomposition
 
 # 4c. External transcriptomic validation: reanalyse public human-atrial GEO datasets
 #     for the inflammatory gene set (downloads from GEO on first run; needs internet)
@@ -119,7 +144,14 @@ python make_figure1_architecture.py
 python make_gsa_figures.py
 python generate_manuscript_figures.py
 python generate_timecourse_plots.py
+
+# Optional: acute (t = 4 h) snapshot tables (exploratory, not a manuscript endpoint)
+python generate_detailed_comparison.py
 ```
+
+On Windows, if console output is redirected to a file, set `PYTHONIOENCODING=utf-8`
+first; several scripts print Greek letters (β, κ) that the default cp1252 code page
+cannot encode.
 
 The model has no temporal coupling (every module is pointwise-algebraic on the
 plasma concentration), so endpoint values are reproducible exactly and the GSA

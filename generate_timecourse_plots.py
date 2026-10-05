@@ -5,7 +5,13 @@ V4.3: Extended condition-specific simulation durations with multiple dosing
   - HFrEF + AF: 6 months (4320 hours) - Clinical trial follow-up duration
   - Post-Operative AF: 72 hours - POAF peaks at 24-72h
 Esmolol excluded from extended simulations (not clinically feasible for prolonged IV)
+
+Output (figures/): timecourse_postop_72h.png (manuscript Figure 2),
+timecourse_thyrotoxic_1008h.png (Supplementary Figure S6),
+timecourse_hfref_4320h.png (Supplementary Figure S7)
 """
+
+import os
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -49,7 +55,7 @@ def plot_timecourse_comparison(state_name='postop'):
     else:
         duration_str = f'{int(duration_h)}-Hour'
 
-    fig.suptitle(f'QSP Model V4.3: {duration_str} Time-Course Analysis - {state.name}\n'
+    fig.suptitle(f'{duration_str} Time-Course Analysis - {state.name}\n'
                  f'(Multiple Dosing: {dosing_note})',
                  fontsize=14, fontweight='bold')
 
@@ -175,7 +181,8 @@ def plot_timecourse_comparison(state_name='postop'):
     ax.set_title('Overall AF Protection (Primary Endpoint)', fontweight='bold')
 
     plt.tight_layout()
-    filename = f'timecourse_{state_name}_{int(duration_h)}h.png'
+    os.makedirs('figures', exist_ok=True)
+    filename = os.path.join('figures', f'timecourse_{state_name}_{int(duration_h)}h.png')
     plt.savefig(filename, dpi=300, bbox_inches='tight')
     print(f"  Time-course plot saved: {filename}")
 

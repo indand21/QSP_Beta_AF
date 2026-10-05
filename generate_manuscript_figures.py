@@ -1,7 +1,7 @@
 """
 Generate Figures 4-9 for Scientific Manuscript
 Publication-quality figures for QSP Beta-AF manuscript
-V4.4: Extended condition-specific simulation durations with multiple dosing
+QSP Model V4.3: Extended condition-specific simulation durations with multiple dosing
   - Thyrotoxic AF: 6 weeks (1008 hours) - Time to achieve euthyroidism
   - HFrEF + AF: 6 months (4320 hours) - Clinical trial follow-up duration
   - Post-Operative AF: 72 hours - POAF peaks at 24-72h
@@ -53,7 +53,7 @@ EVAL_TIMES_4320H = [4.0, 720.0, 2160.0, 4320.0]    # HFrEF (6 months): 4h, 1m, 3
 def generate_figure4_af_protection_comparison():
     """
     Figure 4: AF Protection Index with Extended Condition-Specific Durations
-    V4.4: Time-course comparison showing sustained protection with multiple dosing
+    Time-course comparison showing sustained protection with multiple dosing
       - Thyrotoxic AF: 6 weeks (1008 hours) - Esmolol excluded
       - HFrEF + AF: 6 months (4320 hours) - Esmolol excluded
       - Post-Operative AF: 72 hours - All 5 drugs
@@ -179,7 +179,7 @@ def generate_figure4_af_protection_comparison():
                 fontsize=14, fontweight='bold', y=1.02)
     plt.tight_layout()
     plt.savefig('figures/figure3_af_protection.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 4 saved: figures/figure3_af_protection.png")
+    print("[OK] Figure 3 saved: figures/figure3_af_protection.png")
     plt.close()
 
 
@@ -297,7 +297,7 @@ def generate_figure5_mechanistic_decomposition():
                  fontsize=11, fontweight='bold', y=1.04)
     plt.tight_layout()
     plt.savefig('figures/figure4_mechanistic_decomposition.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 5 saved: figures/figure4_mechanistic_decomposition.png")
+    print("[OK] Figure 4 saved: figures/figure4_mechanistic_decomposition.png")
     plt.close()
 
 
@@ -367,7 +367,7 @@ def generate_figure6_inflammatory_markers():
 
     plt.tight_layout()
     plt.savefig('figures/figure5_inflammatory_markers.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 6 saved: figures/figure5_inflammatory_markers.png")
+    print("[OK] Figure 5 saved: figures/figure5_inflammatory_markers.png")
     plt.close()
 
 
@@ -455,7 +455,7 @@ def generate_figure7_neutrophil_stunning():
                 fontsize=13, fontweight='bold')
     plt.tight_layout()
     plt.savefig('figures/figure6_neutrophil_stunning.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 7 saved: figures/figure6_neutrophil_stunning.png")
+    print("[OK] Figure 6 saved: figures/figure6_neutrophil_stunning.png")
     plt.close()
 
 
@@ -524,7 +524,7 @@ def generate_figure8_ros_reduction():
 
     plt.tight_layout()
     plt.savefig('figures/figure7_ros_reduction.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 8 saved: figures/figure7_ros_reduction.png")
+    print("[OK] Figure 7 saved: figures/figure7_ros_reduction.png")
     plt.close()
 
 
@@ -616,14 +616,14 @@ def generate_figure9_dad_components():
                 fontsize=13, fontweight='bold')
     plt.tight_layout()
     plt.savefig('figures/figureS8_dad_components.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 9 saved: figures/figureS8_dad_components.png")
+    print("[OK] Supplementary Figure S8 saved: figures/figureS8_dad_components.png")
     plt.close()
 
 
 def main():
-    """Generate all manuscript figures (V4.4: Extended durations, esmolol exclusion)"""
+    """Generate manuscript Figures 3-7 and Supplementary Figure S8 (condition-specific endpoints)"""
     print("="*80)
-    print("GENERATING MANUSCRIPT FIGURES 4-9 (V4.4: Extended Durations)")
+    print("GENERATING MANUSCRIPT FIGURES 3-7 AND S8 (condition-specific endpoints)")
     print("Simulation Durations:")
     print("  - Thyrotoxic AF: 6 weeks (1008 hours) - 4 oral drugs")
     print("  - HFrEF + AF: 6 months (4320 hours) - 4 oral drugs")
@@ -646,7 +646,7 @@ def main():
     print("ALL FIGURES GENERATED SUCCESSFULLY!")
     print("="*80)
     print()
-    print("Generated files (V4.4 - extended durations):")
+    print("Generated files:")
     print("  - figures/figure3_af_protection.png")
     print("  - figures/figure4_mechanistic_decomposition.png")
     print("  - figures/figure5_inflammatory_markers.png")

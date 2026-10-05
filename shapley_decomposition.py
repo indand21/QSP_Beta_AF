@@ -1,7 +1,7 @@
 """
 Order-independent (Shapley) mechanistic decomposition of carvedilol's AF-protection benefit.
 
-The Table-4 decomposition adds mechanisms in a fixed order (beta -> alpha1 -> antioxidant
+The sequential decomposition (manuscript Table 3) adds mechanisms in a fixed order (beta -> alpha1 -> antioxidant
 -> anti-inflammatory). In a nonlinear, multiplicative model the LAST-added mechanism
 absorbs all interaction/synergy terms, so adding anti-inflammatory last yields an UPPER
 bound on its share. This script computes the Shapley value of each of carvedilol's four
@@ -65,7 +65,7 @@ def shapley(state_name):
     base = af_value(set(), state, t, cache)
     full = af_value(set(MECHS), state, t, cache)
     total = full - base
-    # sequential (Table-4 order) and AI-first order for contrast
+    # sequential (Table 3 order) and AI-first order for contrast
     def seq_share(order):
         acc = set(); shares = {}
         prev = af_value(acc, state, t, cache)
@@ -93,7 +93,7 @@ NAME = {'B': 'beta-blockade', 'A1': 'alpha1-blockade', 'AO': 'antioxidant', 'AI'
 for st in ['thyrotoxic', 'hfref', 'postop']:
     base, full, total, phi, seq_baaai, seq_aifirst, ai_min, ai_max = shapley(st)
     print(f"\n{STATE_LABEL[st]}   baseline={base:.3f}  full={full:.3f}  total benefit={total:.3f}")
-    print(f"  {'Mechanism':<20}{'Shapley%':>10}{'Table-4 order%':>16}{'AI-first order%':>17}")
+    print(f"  {'Mechanism':<20}{'Shapley%':>10}{'Table 3 order%':>16}{'AI-first order%':>17}")
     for m in MECHS:
         print(f"  {NAME[m]:<20}{phi[m]/total*100:>9.1f}%{seq_baaai[m]:>15.1f}%{seq_aifirst[m]:>16.1f}%")
     print(f"  --> anti-inflammatory share ranges {ai_min:.1f}%-{ai_max:.1f}% across the 24 orders; "

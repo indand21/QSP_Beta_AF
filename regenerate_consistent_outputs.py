@@ -9,8 +9,9 @@ manuscript body:
 
 The mechanistic decomposition is evaluated at the SAME endpoint per state and
 percentages are reported with an explicit denominator:
-  - %incremental  = contribution / total incremental benefit   (the "95.2%" convention)
-  - %of_index     = contribution / full carvedilol index         (the Figure-5 convention)
+  - %incremental  = contribution / total drug-attributable benefit (full - baseline);
+                    the basis used in manuscript Table 3 and Figure 4
+  - %of_index     = contribution / full carvedilol index (shown for reference only)
 
 Output is a plain-text data sheet (source of truth) -> consistent_outputs.txt
 """
@@ -36,10 +37,10 @@ def w(line=""):
 results = run_all_simulations()
 
 # ---------------------------------------------------------------------------
-# TABLE 3 (regenerated): primary + secondary outcomes at condition endpoints
+# Manuscript Table 2: primary + secondary outcomes at condition endpoints
 # ---------------------------------------------------------------------------
 w("=" * 100)
-w("REGENERATED TABLE 3 - AF PROTECTION & KEY OUTCOMES AT CONDITION-SPECIFIC ENDPOINTS")
+w("TABLE 2 - AF PROTECTION & KEY OUTCOMES AT CONDITION-SPECIFIC ENDPOINTS")
 w("=" * 100)
 
 for state in ['thyrotoxic', 'hfref', 'postop']:
@@ -76,7 +77,7 @@ for d in DRUGS_BY_STATE['postop']:
       f"{s['nlrp3_activity']:>8.2f}")
 
 # ---------------------------------------------------------------------------
-# TABLE 4 (regenerated): mechanistic decomposition at condition endpoints
+# Manuscript Table 3: mechanistic decomposition at condition endpoints
 # ---------------------------------------------------------------------------
 def decomposition(state_name, t):
     state = STATES[state_name]
@@ -115,8 +116,8 @@ def decomposition(state_name, t):
 
 w("")
 w("=" * 100)
-w("REGENERATED TABLE 4 - MECHANISTIC DECOMPOSITION (carvedilol, at condition endpoints)")
-w("Percentages shown with BOTH denominators to expose the Figure-5 vs Table-4 discrepancy")
+w("TABLE 3 - MECHANISTIC DECOMPOSITION (carvedilol, at condition endpoints)")
+w("%incremental = share of drug-attributable benefit (Table 3, Figure 4); %of_index for reference")
 w("=" * 100)
 for state in ['thyrotoxic', 'hfref', 'postop']:
     t = ENDPOINT[state]
