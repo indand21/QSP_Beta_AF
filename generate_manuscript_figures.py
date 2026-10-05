@@ -8,6 +8,7 @@ V4.4: Extended condition-specific simulation durations with multiple dosing
 Esmolol excluded from extended simulations (not clinically feasible for prolonged IV)
 """
 
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 from qsp_model_v4 import DRUGS, STATES, QSPModelV4, run_all_simulations
@@ -29,6 +30,19 @@ DRUG_COLORS = {
     'metoprolol': '#2ca02c',    # Green
     'propranolol': '#ff7f0e',   # Orange
     'esmolol': '#9467bd'        # Purple
+}
+
+# 5th-95th percentile of the AF Protection Index across the 2,000 Latin-hypercube
+# parameterisations per state (primary +-50% range), from gsa_outputs/samples_*.npz
+# via gsa_uncertainty.py. Reported in main-text Table 2.
+GSA_INTERVAL = {
+    'thyrotoxic': {'carvedilol': (0.895, 0.899), 'bisoprolol': (0.700, 0.788),
+                   'metoprolol': (0.785, 0.791), 'propranolol': (0.641, 0.717)},
+    'hfref':      {'carvedilol': (0.746, 0.926), 'bisoprolol': (0.148, 0.300),
+                   'metoprolol': (0.299, 0.511), 'propranolol': (0.108, 0.160)},
+    'postop':     {'carvedilol': (0.332, 0.771), 'bisoprolol': (0.093, 0.093),
+                   'metoprolol': (0.094, 0.179), 'propranolol': (0.093, 0.093),
+                   'esmolol':    (0.093, 0.093)},
 }
 
 # Evaluation time points for condition-specific simulations
@@ -75,7 +89,6 @@ def generate_figure4_af_protection_comparison():
 
         ax.set_ylabel('AF Protection Index', fontsize=10, fontweight='bold')
         ax.set_title(state_label, fontsize=11, fontweight='bold')
-        ax.set_xlim(0, duration)
 
         # Dynamic x-axis ticks and labels based on duration
         if duration <= 72:
@@ -89,6 +102,20 @@ def generate_figure4_af_protection_comparison():
             ax.set_xticks([0, 720, 1440, 2160, 2880, 3600, 4320])
             ax.set_xticklabels(['0', '1m', '2m', '3m', '4m', '5m', '6m'])
             ax.set_xlabel('Time', fontsize=10, fontweight='bold')
+
+        # 5th-95th percentile of the AF Protection Index across
+        # the 2,000 Latin-hypercube parameterisations for this state, drawn at the
+        # condition-specific endpoint. Values from gsa_uncertainty.py.
+        for drug_name in drugs:
+            lo, hi = GSA_INTERVAL[state_name][drug_name]
+            nominal = 0.5 * (lo + hi) if lo == hi else \
+                results[state_name][drug_name]['model'].results['af_protection_index'][-1]
+            ax.errorbar(duration * 1.035, nominal,
+                        yerr=[[max(nominal - lo, 0)], [max(hi - nominal, 0)]],
+                        fmt='o', markersize=3.5, color=DRUG_COLORS[drug_name],
+                        ecolor=DRUG_COLORS[drug_name], elinewidth=1.6, capsize=3,
+                        clip_on=False, zorder=5)
+        ax.set_xlim(0, duration * 1.08)
 
         ax.legend(fontsize=8, loc='best')
         ax.grid(True, alpha=0.3, linestyle='--')
@@ -119,8 +146,13 @@ def generate_figure4_af_protection_comparison():
     for i, drug_name in enumerate(drugs):
         summaries = results['postop'][drug_name]['summaries']
         values = [summaries[t]['af_protection_index'] for t in EVAL_TIMES_72H]
+        lo, hi = GSA_INTERVAL['postop'][drug_name]
+        yerr = np.zeros((2, len(values)))
+        yerr[0, -1] = max(values[-1] - lo, 0)
+        yerr[1, -1] = max(hi - values[-1], 0)
         bars = ax_bottom.bar(x + offsets[i], values, width, label=DRUGS[drug_name].name,
-                            color=DRUG_COLORS[drug_name], edgecolor='black', linewidth=1)
+                            color=DRUG_COLORS[drug_name], edgecolor='black', linewidth=1,
+                            yerr=yerr, ecolor='black', capsize=2.5, error_kw={'linewidth': 1.1})
 
     ax_bottom.set_xlabel('Time Point', fontsize=12, fontweight='bold')
     ax_bottom.set_ylabel('AF Protection Index', fontsize=12, fontweight='bold')
@@ -135,16 +167,19 @@ def generate_figure4_af_protection_comparison():
     carv_72h = results['postop']['carvedilol']['summaries'][72.0]['af_protection_index']
     biso_72h = results['postop']['bisoprolol']['summaries'][72.0]['af_protection_index']
     improvement = (carv_72h - biso_72h) / biso_72h * 100
-    ax_bottom.text(0.98, 0.95, f'Carvedilol vs Bisoprolol at 72h: +{improvement:.0f}%',
-                  transform=ax_bottom.transAxes, ha='right', va='top',
+    ax_bottom.text(0.02, 0.95,
+                  f'Carvedilol vs bisoprolol at 72 h: +{carv_72h - biso_72h:.3f} index units '
+                  f'(+{improvement:.0f}%)\nError bars: 5th-95th percentile across 2,000 '
+                  f'sampled parameterisations',
+                  transform=ax_bottom.transAxes, ha='left', va='top',
                   bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.7),
-                  fontsize=10, fontweight='bold')
+                  fontsize=9)
 
-    plt.suptitle('Figure 5: AF Protection Index - Extended Durations\n(Thyrotoxic: 6 weeks, HFrEF: 6 months, Post-Op: 72h)',
+    plt.suptitle('AF Protection Index - Extended Durations\n(Thyrotoxic: 6 weeks, HFrEF: 6 months, Post-Op: 72h)',
                 fontsize=14, fontweight='bold', y=1.02)
     plt.tight_layout()
-    plt.savefig('figures/figure5_af_protection.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 4 saved: figures/figure5_af_protection.png")
+    plt.savefig('figures/figure3_af_protection.png', dpi=300, bbox_inches='tight')
+    print("[OK] Figure 4 saved: figures/figure3_af_protection.png")
     plt.close()
 
 
@@ -257,12 +292,12 @@ def generate_figure5_mechanistic_decomposition():
                ha='center', va='bottom', fontsize=9, fontweight='bold',
                bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.5))
 
-    plt.suptitle('Figure 6: Mechanistic Decomposition of Carvedilol\'s Benefit (at condition-specific endpoints)\n'
+    plt.suptitle('Mechanistic Decomposition of Carvedilol\'s Benefit (at condition-specific endpoints)\n'
                  'Percentages = each mechanism\'s incremental contribution as % of total drug-attributable benefit (full index − baseline)',
                  fontsize=11, fontweight='bold', y=1.04)
     plt.tight_layout()
-    plt.savefig('figures/figure6_mechanistic_decomposition.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 5 saved: figures/figure6_mechanistic_decomposition.png")
+    plt.savefig('figures/figure4_mechanistic_decomposition.png', dpi=300, bbox_inches='tight')
+    print("[OK] Figure 5 saved: figures/figure4_mechanistic_decomposition.png")
     plt.close()
 
 
@@ -331,8 +366,8 @@ def generate_figure6_inflammatory_markers():
                 fontsize=12, fontweight='bold', pad=20)
 
     plt.tight_layout()
-    plt.savefig('figures/figure7_inflammatory_markers.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 6 saved: figures/figure7_inflammatory_markers.png")
+    plt.savefig('figures/figure5_inflammatory_markers.png', dpi=300, bbox_inches='tight')
+    print("[OK] Figure 6 saved: figures/figure5_inflammatory_markers.png")
     plt.close()
 
 
@@ -416,11 +451,11 @@ def generate_figure7_neutrophil_stunning():
             bbox=dict(boxstyle='round', facecolor='lightgreen', alpha=0.7),
             fontsize=10, fontweight='bold')
 
-    plt.suptitle('Figure 8: Neutrophil Stunning - 72-Hour Analysis (Post-Operative AF)',
+    plt.suptitle('Neutrophil Stunning - 72-Hour Analysis (Post-Operative AF)',
                 fontsize=13, fontweight='bold')
     plt.tight_layout()
-    plt.savefig('figures/figure8_neutrophil_stunning_72h.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 7 saved: figures/figure8_neutrophil_stunning_72h.png")
+    plt.savefig('figures/figure6_neutrophil_stunning.png', dpi=300, bbox_inches='tight')
+    print("[OK] Figure 7 saved: figures/figure6_neutrophil_stunning.png")
     plt.close()
 
 
@@ -488,8 +523,8 @@ def generate_figure8_ros_reduction():
                fontsize=9, fontweight='bold')
 
     plt.tight_layout()
-    plt.savefig('figures/figure9_ros_reduction.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 8 saved: figures/figure9_ros_reduction.png")
+    plt.savefig('figures/figure7_ros_reduction.png', dpi=300, bbox_inches='tight')
+    print("[OK] Figure 8 saved: figures/figure7_ros_reduction.png")
     plt.close()
 
 
@@ -577,11 +612,11 @@ def generate_figure9_dad_components():
                fontsize=9, fontweight='bold',
                bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
 
-    plt.suptitle('Figure 10: DAD Risk Components - 72-Hour Analysis (Post-Operative AF)',
+    plt.suptitle('DAD Risk Components - 72-Hour Analysis (Post-Operative AF)',
                 fontsize=13, fontweight='bold')
     plt.tight_layout()
-    plt.savefig('figures/figure10_dad_components_72h.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 9 saved: figures/figure10_dad_components_72h.png")
+    plt.savefig('figures/figureS8_dad_components.png', dpi=300, bbox_inches='tight')
+    print("[OK] Figure 9 saved: figures/figureS8_dad_components.png")
     plt.close()
 
 
@@ -612,12 +647,12 @@ def main():
     print("="*80)
     print()
     print("Generated files (V4.4 - extended durations):")
-    print("  - figures/figure5_af_protection.png")
-    print("  - figures/figure6_mechanistic_decomposition.png")
-    print("  - figures/figure7_inflammatory_markers.png")
-    print("  - figures/figure8_neutrophil_stunning_72h.png (Post-Op AF)")
-    print("  - figures/figure9_ros_reduction.png")
-    print("  - figures/figure10_dad_components_72h.png (Post-Op AF)")
+    print("  - figures/figure3_af_protection.png")
+    print("  - figures/figure4_mechanistic_decomposition.png")
+    print("  - figures/figure5_inflammatory_markers.png")
+    print("  - figures/figure6_neutrophil_stunning.png (Post-Op AF)")
+    print("  - figures/figure7_ros_reduction.png")
+    print("  - figures/figureS8_dad_components.png (Post-Op AF)")
     print()
     print("All figures are publication-quality (300 DPI) and ready for manuscript submission.")
 

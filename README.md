@@ -42,6 +42,9 @@ generate_timecourse_plots.py     Condition time-course figures
 generate_detailed_comparison.py  Detailed drug/state comparison tables
 analyze_mechanistic_breakdown.py Mechanistic decomposition analysis
 shapley_decomposition.py         Order-independent (Shapley) mechanistic decomposition
+gsa_uncertainty.py               Per-drug 5th-95th percentile intervals of the AF Protection Index
+index_calibration.py             Illustrative logit calibration of the index onto POAF incidence
+make_figure1_architecture.py     Staged workflow diagram of the model architecture
 geo_validation/                  External transcriptomic validation (GEO reanalysis)
 gsa_inflammation.py              Global sensitivity analysis (Latin-hypercube + PRCC)
 oat_sensitivity.py               Local one-at-a-time (±20%) sensitivity (tornado)
@@ -58,6 +61,11 @@ figures/                         Output directory for generated figures (created
   (±50% primary range; ±80% stress range).
 - `prcc_{postop,hfref,thyrotoxic}_{primary,stress80}.csv` — partial rank correlation
   coefficients per parameter.
+- `gsa_uncertainty_primary.csv` — per-agent median and 5th–95th percentile of the AF
+  Protection Index (and advantage over bisoprolol) across the ±50% GSA samples.
+- `index_calibration_postop.csv` — illustrative two-anchor logit calibration of the
+  post-operative AF index onto POAF incidence, with an anchor-sensitivity grid
+  (a worked example of interpretation, not a validated prediction).
 
 The raw Latin-hypercube sample arrays (`samples_*.npz`: `factors`, `af`, `advantage`,
 `carv_rank`) are not committed to keep the repository lean; they are regenerated
@@ -99,7 +107,15 @@ python shapley_decomposition.py
 python geo_validation/geo_de.py        # chronic AF: GSE41177/GSE79768/GSE115574
 python geo_validation/geo_de_poaf.py   # post-operative AF: GSE62871
 
-# 5. Figures (written to figures/)
+# 4d. Per-drug uncertainty intervals from the stored GSA samples (needs step 3)
+python gsa_uncertainty.py --range primary --csv gsa_outputs/gsa_uncertainty_primary.csv
+
+# 4e. Illustrative calibration of the post-operative AF index onto POAF incidence
+python index_calibration.py --csv gsa_outputs/index_calibration_postop.csv
+
+# 5. Figures (written to figures/); the AF Protection Index figure carries the
+#    step-4d intervals as error bars
+python make_figure1_architecture.py
 python make_gsa_figures.py
 python generate_manuscript_figures.py
 python generate_timecourse_plots.py
