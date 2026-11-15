@@ -59,7 +59,7 @@ qsp_spec.py                      Reference implementation of the specification (
 verify_spec.py                   Specification vs model vs reported numbers -> outputs/spec_verification.txt
 regenerate_consistent_outputs.py Canonical results sheet -> consistent_outputs.txt (Table 2, Table S7)
 decomposition.py                 Shapley attribution: carvedilol vs bisoprolol (Table 3) and vs no drug (Table S4)
-scenarios.py                     57 structural robustness scenarios (Table S13)
+scenarios.py                     58 structural robustness scenarios (Table S13)
 exposure.py                      Exposure, unbound concentration, matched engagement, Emax thresholds (Table S14)
 gsa_inflammation.py              Global sensitivity analysis (Latin hypercube + PRCC; Figures S4-S5)
 gsa_broad.py                     Broadened global sensitivity analysis (Table S15)
@@ -180,8 +180,8 @@ regenerated deterministically by the steps above.
 ## What the analyses show
 
 - **Ranking.** At nominal parameters carvedilol has the highest AF Protection Index in
-  all three states. The ranking holds in 53 of 57 one-at-a-time structural alternatives
-  (Table S13). Three of the four exceptions remove or reduce carvedilol-specific efficacy;
+  all three states. The ranking holds in 54 of 58 one-at-a-time structural alternatives
+  (170 of 174 scenario-state combinations; Table S13). Three of the four exceptions remove or reduce carvedilol-specific efficacy;
   the fourth computes receptor engagement from unbound concentration (post-operative AF).
 - **Attribution.** Carvedilol's advantage over bisoprolol is attributed to its
   antioxidant effects in thyrotoxic AF and mainly to its anti-inflammatory effects in
