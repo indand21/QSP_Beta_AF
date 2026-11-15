@@ -1,10 +1,10 @@
 # Global Sensitivity Analysis of Inflammation-Module Parameters
 
-**Purpose.** Pre-empt the principal reviewer objection — that carvedilol's predicted
-AF-protection superiority is *encoded in* the assumed drug-specific anti-inflammatory
-parameters rather than *emergent* from the model — by quantifying (i) how robust the
-qualitative conclusion is to wide parameter uncertainty and (ii) which parameters drive
-the result and therefore most need experimental validation.
+**Purpose.** Address the concern that carvedilol's predicted AF-protection superiority is
+*encoded in* the assumed drug-specific anti-inflammatory parameters rather than *emergent*
+from the model, by quantifying (i) how sensitive the qualitative conclusion is to wide
+uncertainty in those parameters and (ii) which parameters drive the result and therefore
+most need experimental validation.
 
 **Model.** `qsp_model_v4.py` (V4.3), unchanged. The GSA evaluates the AF Protection
 Index at each condition-specific endpoint (post-op 72 h, HFrEF 6 mo, thyrotoxic 6 wk).
@@ -43,6 +43,11 @@ reversed. The few non-rank-1 cases (≤2.1%, only at ±80%) are extreme tails wh
 carvedilol's parameters are simultaneously near their floor and metoprolol's neutrophil-
 stunning near its ceiling.
 
+These frequencies and percentiles describe the sampling distributions stated under
+*Design* (multiplicative perturbation of nominally non-zero efficacy parameters, with the
+model structure and total-concentration exposure held fixed). They are not probabilities
+of clinical superiority.
+
 ### 2. Attribution (PRCC)
 
 - **Post-operative AF:** carvedilol's *own* parameters dominate the advantage —
@@ -55,11 +60,19 @@ stunning near its ceiling.
   driver (+0.63 HFrEF). The more anti-inflammatory bisoprolol is assumed to be, the smaller
   (but never negative) the advantage.
 
-**Interpretation.** The drug **ranking** is robust; the **magnitude** is genuinely
-parameter-dependent, dominated by NF-κB-inhibition assumptions for carvedilol (post-op) and
-for the comparator (HFrEF/thyrotoxic). This pinpoints NF-κB inhibition efficacy as the single
-parameter most deserving of experimental validation, and substantiates (rather than
-contradicts) manuscript Limitation #10.
+**Interpretation.** Within these sampling distributions the drug **ranking** is stable; the
+**magnitude** is genuinely parameter-dependent, dominated by NF-κB-inhibition assumptions for
+carvedilol (post-op) and for the comparator (HFrEF/thyrotoxic). This pinpoints NF-κB
+inhibition efficacy as the single parameter most deserving of experimental validation.
+
+**Scope.** This analysis leaves zero-valued parameters at zero and holds model structure and
+exposure fixed, so it cannot show which assumptions the ranking needs. The broadened analysis
+(`gsa_broad.py`, Supplementary Table S15) also samples zero-valued efficacies, endpoint
+weights, couplings and the exposure basis: with binding driven by unbound concentration,
+carvedilol ranks first in 84.2% (thyrotoxic), 46.3% (HFrEF) and 31.8% (post-op) of samples.
+The structural scenarios (`scenarios.py`, Table S13) and the exposure analysis
+(`exposure.py`, Table S14) show that the ranking depends on carvedilol's antioxidant and
+anti-inflammatory effects being near-maximal at therapeutic exposure.
 
 Figures: `figureS4_gsa_prcc.png` (PRCC tornado),
 `figureS5_gsa_advantage.png` (advantage distributions). Data: `gsa_outputs/`.

@@ -7,7 +7,7 @@ left-to-right stages — inputs, exposure and target engagement, signalling and
 stress, cellular and tissue substrate, endpoints — so the flow reads in one
 direction. The two couplings that are not left-to-right are drawn in red and
 labelled, because they are the couplings that carry the paper's argument: the
-bidirectional ROS-inflammation feedback loop, and the direct inflammation penalty
+one-way ROS-to-inflammation coupling (no reverse arm is computed), and the direct inflammation penalty
 on the AF Protection Index.
 
 Greek letters and subscripts are set in mathtext rather than as Unicode, because
@@ -122,18 +122,18 @@ def draw():
             mutation_scale=8, lw=0.9, color="#9aa1b0",
             shrinkA=0, shrinkB=1.5, zorder=1))
 
-    # the one bidirectional coupling: ROS <-> inflammation
+    # ROS -> inflammation: ONE-WAY in the implementation. The reverse arm
+    # (inflammation -> NOX2) is not computed; it is represented only by the fixed,
+    # state-specific NOX2 / xanthine-oxidase / mitochondrial multipliers.
     x5, y5 = NODES["m5"][0], NODES["m5"][1]
     y7 = NODES["m7"][1]
-    for x_off, y_from, y_to in ((-0.55, y5 - BOX_H / 2, y7 + BOX_H / 2),
-                                (0.55, y7 + BOX_H / 2, y5 - BOX_H / 2)):
-        ax.add_patch(FancyArrowPatch(
-            (x5 + x_off, y_from), (x5 + x_off, y_to),
-            arrowstyle="-|>", mutation_scale=10, lw=1.7, color="#c0504d",
-            shrinkA=1, shrinkB=1, zorder=2))
-    ax.text(x5 - 1.62, (y5 + y7) / 2, "ROS–inflammation\nfeedback loop",
-            ha="right", va="center", fontsize=7.4, style="italic", color="#a53f3c",
-            linespacing=1.35, zorder=3)
+    ax.add_patch(FancyArrowPatch(
+        (x5, y5 - BOX_H / 2), (x5, y7 + BOX_H / 2),
+        arrowstyle="-|>", mutation_scale=10, lw=1.7, color="#c0504d",
+        shrinkA=1, shrinkB=1, zorder=2))
+    ax.text(x5 - 1.62, (y5 + y7) / 2, "ROS → inflammation\n(one-way; no reverse\narm is computed)",
+            ha="right", va="center", fontsize=7.2, style="italic", color="#a53f3c",
+            linespacing=1.3, zorder=3)
 
     # the direct inflammation penalty on the index
     pa, pb = anchor("m7", "m11"), anchor("m11", "m7")

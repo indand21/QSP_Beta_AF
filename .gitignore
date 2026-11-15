@@ -8,10 +8,14 @@ __pycache__/
 figures/*.png
 figures/*.pdf
 figures/*.svg
+figures/*.tif
 timecourse_*.png
 
 # Raw GSA sample arrays (regenerable via gsa_inflammation.py, fixed seed)
 gsa_outputs/samples_*.npz
+
+# Raw broadened-GSA sample arrays (regenerable via gsa_broad.py, fixed seed)
+outputs/gsa_broad_*.npz
 
 # Downloaded GEO matrices/annotations (regenerable on run; large)
 geo_validation/raw/

@@ -1,0 +1,26 @@
+thyrotoxic carvedilol   12097 time points x 57 variables: max |spec - code| = 2.842e-14
+thyrotoxic bisoprolol   12097 time points x 57 variables: max |spec - code| = 2.842e-14
+thyrotoxic metoprolol   12097 time points x 57 variables: max |spec - code| = 1.137e-13
+thyrotoxic propranolol  12097 time points x 57 variables: max |spec - code| = 5.684e-14
+hfref      carvedilol    8641 time points x 57 variables: max |spec - code| = 2.842e-14
+hfref      bisoprolol    8641 time points x 57 variables: max |spec - code| = 1.421e-14
+hfref      metoprolol    8641 time points x 57 variables: max |spec - code| = 1.137e-13
+hfref      propranolol   8641 time points x 57 variables: max |spec - code| = 5.684e-14
+postop     carvedilol     865 time points x 57 variables: max |spec - code| = 5.684e-14
+postop     bisoprolol     865 time points x 57 variables: max |spec - code| = 1.421e-14
+postop     metoprolol     865 time points x 57 variables: max |spec - code| = 1.137e-13
+postop     propranolol    865 time points x 57 variables: max |spec - code| = 5.684e-14
+postop     esmolol        865 time points x 57 variables: max |spec - code| = 2.274e-13
+
+Values compared: 4,974,789
+Largest absolute difference anywhere: 2.274e-13  at ('postop', 'esmolol', 'plasma_conc_nM')
+Time-grid sizes (incl. t = 0): {'postop': 865, 'thyrotoxic': 12097, 'hfref': 8641}  (expected postop 865, thyrotoxic 12097, hfref 8641)
+  endpoint AF index thyrotoxic carvedilol  spec=0.8991  reported=0.899  OK
+  endpoint AF index thyrotoxic bisoprolol  spec=0.7497  reported=0.750  OK
+  endpoint AF index hfref      carvedilol  spec=0.9104  reported=0.910  OK
+  endpoint AF index hfref      bisoprolol  spec=0.2186  reported=0.219  OK
+  endpoint AF index postop     carvedilol  spec=0.5747  reported=0.575  OK
+  endpoint AF index postop     bisoprolol  spec=0.0925  reported=0.093  OK
+  endpoint AF index postop     metoprolol  spec=0.1282  reported=0.128  OK
+
+VERIFICATION PASS

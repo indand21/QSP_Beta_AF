@@ -1,5 +1,5 @@
 """
-Generate Figures 4-9 for Scientific Manuscript
+Generate manuscript Figures 3, 5, 6, 7 and Supplementary Figure S8
 Publication-quality figures for QSP Beta-AF manuscript
 QSP Model V4.3: Extended condition-specific simulation durations with multiple dosing
   - Thyrotoxic AF: 6 weeks (1008 hours) - Time to achieve euthyroidism
@@ -183,124 +183,6 @@ def generate_figure4_af_protection_comparison():
     plt.close()
 
 
-def generate_figure5_mechanistic_decomposition():
-    """
-    Figure 5: Mechanistic Decomposition of Carvedilol's Benefit
-    Stacked bar charts showing incremental contributions
-    """
-    print("Generating Figure 5: Mechanistic Decomposition...")
-
-    from qsp_model_v4 import DrugParameters
-
-    states = ['thyrotoxic', 'hfref', 'postop']
-    state_labels = ['Thyrotoxic AF (6 wk)', 'HFrEF + AF (6 mo)', 'Post-Operative AF (72 h)']
-    # Evaluate decomposition at the SAME condition-specific endpoint as the primary outcomes
-    endpoint = {'thyrotoxic': 1008.0, 'hfref': 4320.0, 'postop': 72.0}
-
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
-
-    for idx, (state_name, state_label) in enumerate(zip(states, state_labels)):
-        ax = axes[idx]
-        state = STATES[state_name]
-        t_eval = endpoint[state_name]
-
-        # 1. Baseline (no drug)
-        no_drug = DrugParameters(
-            name='No Drug', dose_mg=0, bioavailability=0, vd_L=1, half_life_h=1, mw=1,
-            ki_beta1=1e6, ki_beta2=1e6, ki_alpha1=1e6
-        )
-        model_baseline = QSPModelV4(no_drug, state)
-        model_baseline.run_simulation()
-        baseline = model_baseline.get_summary_at_time(t_eval)['af_protection_index']
-
-        # 2. β-blockade only (bisoprolol-like)
-        beta_only = DrugParameters(
-            name='Beta-Only', dose_mg=5, bioavailability=0.90, vd_L=200, half_life_h=11, mw=325.4,
-            ki_beta1=0.13, ki_beta2=9.75, ki_alpha1=1500,
-            nfkb_inhibition=0.25, il1b_reduction=0.35, il6_reduction=0.30, tnf_reduction=0.30,
-            il10_induction=0.15, nlrp3_inhibition=0.10
-        )
-        model_beta = QSPModelV4(beta_only, state)
-        model_beta.run_simulation()
-        beta_val = model_beta.get_summary_at_time(t_eval)['af_protection_index']
-
-        # 3. β + α₁-blockade
-        beta_alpha = DrugParameters(
-            name='Beta+Alpha', dose_mg=25, bioavailability=0.25, vd_L=115, half_life_h=7, mw=406.5,
-            ki_beta1=0.9, ki_beta2=1.8, ki_alpha1=2.5,
-            nfkb_inhibition=0.25, il1b_reduction=0.35, il6_reduction=0.30, tnf_reduction=0.30,
-            il10_induction=0.15, nlrp3_inhibition=0.10
-        )
-        model_ba = QSPModelV4(beta_alpha, state)
-        model_ba.run_simulation()
-        ba_val = model_ba.get_summary_at_time(t_eval)['af_protection_index']
-
-        # 4. β + α₁ + Antioxidant
-        beta_alpha_ao = DrugParameters(
-            name='Beta+Alpha+AO', dose_mg=25, bioavailability=0.25, vd_L=115, half_life_h=7, mw=406.5,
-            ki_beta1=0.9, ki_beta2=1.8, ki_alpha1=2.5,
-            nox2_suppression=0.45, metabolite_fraction=0.10, metabolite_ao_potency=50,
-            nfkb_inhibition=0.25, il1b_reduction=0.35, il6_reduction=0.30, tnf_reduction=0.30,
-            il10_induction=0.15, nlrp3_inhibition=0.10
-        )
-        model_baa = QSPModelV4(beta_alpha_ao, state)
-        model_baa.run_simulation()
-        baa_val = model_baa.get_summary_at_time(t_eval)['af_protection_index']
-
-        # 5. Full carvedilol
-        model_carv = QSPModelV4(DRUGS['carvedilol'], state)
-        model_carv.run_simulation()
-        full_carv = model_carv.get_summary_at_time(t_eval)['af_protection_index']
-
-        # Calculate incremental contributions
-        beta_contrib = beta_val - baseline
-        alpha_contrib = ba_val - beta_val
-        ao_contrib = baa_val - ba_val
-        inflam_contrib = full_carv - baa_val
-
-        # Create stacked bar
-        contributions = [beta_contrib, alpha_contrib, ao_contrib, inflam_contrib]
-        labels = ['β-Blockade', 'α₁-Blockade', 'Antioxidant', 'Anti-Inflammatory']
-        colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']
-
-        bottom = baseline
-        for contrib, label, color in zip(contributions, labels, colors):
-            ax.bar(0, contrib, bottom=bottom, color=color, edgecolor='black',
-                  linewidth=1.5, label=label, width=0.6)
-            # Add percentage label
-            pct = (contrib / (full_carv - baseline)) * 100
-            if pct > 3:  # Only show if >3%
-                ax.text(0, bottom + contrib/2, f'{pct:.0f}%',
-                       ha='center', va='center', fontsize=9, fontweight='bold')
-            bottom += contrib
-
-        # Customize
-        ax.set_ylabel('AF Protection Index', fontsize=11, fontweight='bold')
-        ax.set_title(state_label, fontsize=12, fontweight='bold')
-        ax.set_xlim(-0.5, 0.5)
-        ax.set_ylim(0, full_carv * 1.1)
-        ax.set_xticks([0])
-        ax.set_xticklabels(['Carvedilol'], fontsize=11, fontweight='bold')
-        ax.grid(axis='y', alpha=0.3, linestyle='--')
-
-        # Add legend only to first subplot
-        if idx == 0:
-            ax.legend(loc='upper left', fontsize=9, framealpha=0.9)
-
-        # Add total value
-        ax.text(0, full_carv + 0.02, f'Total: {full_carv:.3f}',
-               ha='center', va='bottom', fontsize=9, fontweight='bold',
-               bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.5))
-
-    plt.suptitle('Mechanistic Decomposition of Carvedilol\'s Benefit (at condition-specific endpoints)\n'
-                 'Percentages = each mechanism\'s incremental contribution as % of total drug-attributable benefit (full index − baseline)',
-                 fontsize=11, fontweight='bold', y=1.04)
-    plt.tight_layout()
-    plt.savefig('figures/figure4_mechanistic_decomposition.png', dpi=300, bbox_inches='tight')
-    print("[OK] Figure 4 saved: figures/figure4_mechanistic_decomposition.png")
-    plt.close()
-
-
 def generate_figure6_inflammatory_markers():
     """
     Figure 6: Inflammatory Marker Suppression Heat Map
@@ -446,7 +328,7 @@ def generate_figure7_neutrophil_stunning():
     ax2.grid(axis='y', alpha=0.3, linestyle='--')
 
     # Add annotation
-    ax2.text(0.5, 0.95, 'Metoprolol: Sustained neutrophil stunning\nvia beta-arrestin2 biased agonism',
+    ax2.text(0.5, 0.95, 'Metoprolol: sustained neutrophil stunning\n(assigned efficacy 60%; ADRB1-dependent in mice)',
             transform=ax2.transAxes, ha='center', va='top',
             bbox=dict(boxstyle='round', facecolor='lightgreen', alpha=0.7),
             fontsize=10, fontweight='bold')
@@ -621,9 +503,12 @@ def generate_figure9_dad_components():
 
 
 def main():
-    """Generate manuscript Figures 3-7 and Supplementary Figure S8 (condition-specific endpoints)"""
+    """Generate manuscript Figures 3, 5, 6, 7 and Supplementary Figure S8 (condition-specific endpoints).
+
+    Figure 4 (decomposition of carvedilol's advantage) is drawn by make_robustness_figures.py.
+    """
     print("="*80)
-    print("GENERATING MANUSCRIPT FIGURES 3-7 AND S8 (condition-specific endpoints)")
+    print("GENERATING MANUSCRIPT FIGURES 3, 5-7 AND S8 (condition-specific endpoints)")
     print("Simulation Durations:")
     print("  - Thyrotoxic AF: 6 weeks (1008 hours) - 4 oral drugs")
     print("  - HFrEF + AF: 6 months (4320 hours) - 4 oral drugs")
@@ -635,7 +520,6 @@ def main():
 
     # Generate each figure
     generate_figure4_af_protection_comparison()
-    generate_figure5_mechanistic_decomposition()
     generate_figure6_inflammatory_markers()
     generate_figure7_neutrophil_stunning()
     generate_figure8_ros_reduction()
@@ -648,7 +532,6 @@ def main():
     print()
     print("Generated files:")
     print("  - figures/figure3_af_protection.png")
-    print("  - figures/figure4_mechanistic_decomposition.png")
     print("  - figures/figure5_inflammatory_markers.png")
     print("  - figures/figure6_neutrophil_stunning.png (Post-Op AF)")
     print("  - figures/figure7_ros_reduction.png")

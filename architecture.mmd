@@ -10,7 +10,7 @@ flowchart TD
 
     S --> M5["<b>Module 5</b><br/>Oxidative stress<br/>NOX2 / ROS"]
     S --> M7["<b>Module 7</b><br/>Inflammation<br/>NF-κB · NLRP3 · cytokines · neutrophils"]
-    M5 <-->|"ROS–inflammation<br/>feedback loop"| M7
+    M5 -->|"ROS → inflammation<br/>(one-way)"| M7
 
     M3 --> M8["<b>Module 8</b><br/>RyR2 / SR Ca2+ leak"]
     M5 --> M8

@@ -7,17 +7,15 @@ manuscript body:
   - HFrEF + AF    : 4320 h (6 months)
   - Post-Op AF    :   72 h
 
-The mechanistic decomposition is evaluated at the SAME endpoint per state and
-percentages are reported with an explicit denominator:
-  - %incremental  = contribution / total drug-attributable benefit (full - baseline);
-                    the basis used in manuscript Table 3 and Figure 4
-  - %of_index     = contribution / full carvedilol index (shown for reference only)
+The mechanistic decomposition (manuscript Table 3, Figure 4 and Supplementary
+Table S4) is produced by decomposition.py, not here. The sequential decomposition this
+script printed in the first revision was mislabelled (see decomposition.py) and has been
+removed.
 
 Output is a plain-text data sheet (source of truth) -> consistent_outputs.txt
 """
 
-import numpy as np
-from qsp_model_v4 import DRUGS, STATES, QSPModelV4, DrugParameters, run_all_simulations
+from qsp_model_v4 import DRUGS, run_all_simulations
 
 ENDPOINT = {'thyrotoxic': 1008.0, 'hfref': 4320.0, 'postop': 72.0}
 STATE_LABEL = {'thyrotoxic': 'Thyrotoxic AF (6 wk)',
@@ -76,60 +74,10 @@ for d in DRUGS_BY_STATE['postop']:
       f"{s['neutrophil_stunning']*100:>9.1f}%{s['nfkb_activity']:>8.2f}"
       f"{s['nlrp3_activity']:>8.2f}")
 
-# ---------------------------------------------------------------------------
-# Manuscript Table 3: mechanistic decomposition at condition endpoints
-# ---------------------------------------------------------------------------
-def decomposition(state_name, t):
-    state = STATES[state_name]
-
-    def af_at(drug):
-        m = QSPModelV4(drug, state)
-        m.run_simulation()
-        return m.get_summary_at_time(t)['af_protection_index']
-
-    no_drug = DrugParameters(name='No Drug', dose_mg=0, bioavailability=0, vd_L=1,
-                             half_life_h=1, mw=1, ki_beta1=1e6, ki_beta2=1e6, ki_alpha1=1e6)
-    beta_only = DrugParameters(name='Beta-Only', dose_mg=5, bioavailability=0.90, vd_L=200,
-                               half_life_h=11, mw=325.4, ki_beta1=0.13, ki_beta2=9.75, ki_alpha1=1500,
-                               nfkb_inhibition=0.25, il1b_reduction=0.35, il6_reduction=0.30,
-                               tnf_reduction=0.30, il10_induction=0.15, nlrp3_inhibition=0.10)
-    beta_alpha = DrugParameters(name='Beta+Alpha', dose_mg=25, bioavailability=0.25, vd_L=115,
-                                half_life_h=7, mw=406.5, ki_beta1=0.9, ki_beta2=1.8, ki_alpha1=2.5,
-                                nfkb_inhibition=0.25, il1b_reduction=0.35, il6_reduction=0.30,
-                                tnf_reduction=0.30, il10_induction=0.15, nlrp3_inhibition=0.10)
-    beta_alpha_ao = DrugParameters(name='Beta+Alpha+AO', dose_mg=25, bioavailability=0.25, vd_L=115,
-                                   half_life_h=7, mw=406.5, ki_beta1=0.9, ki_beta2=1.8, ki_alpha1=2.5,
-                                   nox2_suppression=0.45, metabolite_fraction=0.10, metabolite_ao_potency=50,
-                                   nfkb_inhibition=0.25, il1b_reduction=0.35, il6_reduction=0.30,
-                                   tnf_reduction=0.30, il10_induction=0.15, nlrp3_inhibition=0.10)
-
-    base = af_at(no_drug)
-    b = af_at(beta_only)
-    ba = af_at(beta_alpha)
-    baa = af_at(beta_alpha_ao)
-    full = af_at(DRUGS['carvedilol'])
-
-    contribs = {'b-Blockade': b - base, 'a1-Blockade': ba - b,
-                'Antioxidant': baa - ba, 'Anti-Inflammatory': full - baa}
-    total_incr = full - base
-    return base, full, contribs, total_incr
-
 w("")
 w("=" * 100)
-w("TABLE 3 - MECHANISTIC DECOMPOSITION (carvedilol, at condition endpoints)")
-w("%incremental = share of drug-attributable benefit (Table 3, Figure 4); %of_index for reference")
+w("TABLE 3 / FIGURE 4 / SUPPLEMENTARY TABLE S4 (mechanistic decomposition): see decomposition.py")
 w("=" * 100)
-for state in ['thyrotoxic', 'hfref', 'postop']:
-    t = ENDPOINT[state]
-    base, full, contribs, total_incr = decomposition(state, t)
-    w("")
-    w(f"{STATE_LABEL[state]}  (endpoint t={int(t)} h)")
-    w(f"  Baseline (no drug) index = {base:.3f}   Full carvedilol index = {full:.3f}"
-      f"   Total incremental benefit = {total_incr:.3f}")
-    w(f"  {'Mechanism':<20}{'Increment':>11}{'%incremental':>14}{'%of_index':>12}")
-    for name, c in contribs.items():
-        w(f"  {name:<20}{c:>+11.3f}{c/total_incr*100:>13.1f}%{c/full*100:>11.1f}%")
-    w(f"  carvedilol vs baseline = {(full-base)/base*100:+.1f}%")
 
 with open('consistent_outputs.txt', 'w', encoding='utf-8') as f:
     f.write("\n".join(out))

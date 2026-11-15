@@ -38,33 +38,5 @@ Propranolol      9.55    8.00    6.00    4.68    2.60      5.0%    2.64    5.00
 Esmolol         10.00    8.00    6.00    6.24    2.83      0.0%    2.91    5.00
 
 ====================================================================================================
-TABLE 3 - MECHANISTIC DECOMPOSITION (carvedilol, at condition endpoints)
-%incremental = share of drug-attributable benefit (Table 3, Figure 4); %of_index for reference
+TABLE 3 / FIGURE 4 / SUPPLEMENTARY TABLE S4 (mechanistic decomposition): see decomposition.py
 ====================================================================================================
-
-Thyrotoxic AF (6 wk)  (endpoint t=1008 h)
-  Baseline (no drug) index = 0.460   Full carvedilol index = 0.899   Total incremental benefit = 0.439
-  Mechanism             Increment  %incremental   %of_index
-  b-Blockade               +0.275         62.6%       30.6%
-  a1-Blockade              +0.024          5.4%        2.7%
-  Antioxidant              +0.117         26.7%       13.0%
-  Anti-Inflammatory        +0.023          5.2%        2.5%
-  carvedilol vs baseline = +95.3%
-
-HFrEF + AF (6 mo)  (endpoint t=4320 h)
-  Baseline (no drug) index = 0.094   Full carvedilol index = 0.910   Total incremental benefit = 0.817
-  Mechanism             Increment  %incremental   %of_index
-  b-Blockade               +0.109         13.3%       11.9%
-  a1-Blockade              +0.076          9.3%        8.3%
-  Antioxidant              +0.160         19.6%       17.6%
-  Anti-Inflammatory        +0.472         57.8%       51.9%
-  carvedilol vs baseline = +869.5%
-
-Post-Operative AF (72 h)  (endpoint t=72 h)
-  Baseline (no drug) index = 0.092   Full carvedilol index = 0.575   Total incremental benefit = 0.482
-  Mechanism             Increment  %incremental   %of_index
-  b-Blockade               +0.000          0.0%        0.0%
-  a1-Blockade              +0.010          2.0%        1.7%
-  Antioxidant              +0.008          1.7%        1.4%
-  Anti-Inflammatory        +0.464         96.2%       80.8%
-  carvedilol vs baseline = +521.7%

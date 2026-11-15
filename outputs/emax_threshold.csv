@@ -1,0 +1,13 @@
+basis,mode,state,ec50_threshold_nM,carvedilol_conc_nM,threshold_over_conc,ranking_at_ec50_8100nM,carv_index_at_8100nM
+total,carvedilol_only,thyrotoxic,112.2,65.04,1.725,metoprolol > bisoprolol > propranolol > carvedilol,0.5125
+total,carvedilol_only,hfref,70.79,65.04,1.088,metoprolol > bisoprolol > propranolol > carvedilol,0.1174
+total,carvedilol_only,postop,47.32,64.99,0.728,metoprolol > propranolol > esmolol > carvedilol > bisoprolol,0.09253
+total,symmetric,thyrotoxic,,65.04,,carvedilol > metoprolol > propranolol > bisoprolol,0.5125
+total,symmetric,hfref,,65.04,,carvedilol > propranolol > metoprolol > bisoprolol,0.1174
+total,symmetric,postop,158.5,64.99,2.439,propranolol > esmolol > carvedilol > metoprolol > bisoprolol,0.09253
+unbound,carvedilol_only,thyrotoxic,1.884,1.301,1.448,metoprolol > bisoprolol > propranolol > carvedilol,0.4775
+unbound,carvedilol_only,hfref,1,1.301,0.7687,metoprolol > bisoprolol > propranolol > carvedilol,0.09392
+unbound,carvedilol_only,postop,0.631,1.3,0.4854,metoprolol > propranolol > esmolol > bisoprolol > carvedilol,0.09249
+unbound,symmetric,thyrotoxic,1.884,1.301,1.448,carvedilol > metoprolol > bisoprolol > propranolol,0.4775
+unbound,symmetric,hfref,1.059,1.301,0.8143,propranolol > metoprolol > bisoprolol > carvedilol,0.09392
+unbound,symmetric,postop,0.6683,1.3,0.5142,propranolol > esmolol > metoprolol > bisoprolol > carvedilol,0.09249

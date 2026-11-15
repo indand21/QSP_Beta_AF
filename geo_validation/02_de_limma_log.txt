@@ -1,0 +1,8 @@
+Warning message:
+package 'limma' was built under R version 4.5.2 
+GSE41177: 21655 genes; 38 arrays; 19 patients (AF 16, SR 3); dupCor rho = 0.306; FDR<0.05 genes: patient 3564, dupcor 3965
+GSE79768: 21655 genes; 26 arrays; 13 patients (AF 7, SR 6); dupCor rho = 0.312; FDR<0.05 genes: patient 1080, dupcor 1613
+GSE115574: 21655 genes; 59 arrays; 31 patients (AF 15, SR 16); dupCor rho = 0.284; FDR<0.05 genes: patient 28, dupcor 97
+There were 32 warnings (use warnings() to see them)
+GSE62871: 32080 genes; POAF 7, SR 9; FDR<0.05 genes: 0 (secondary submitter matrix: 0 of 31186)
+done

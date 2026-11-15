@@ -1,0 +1,5 @@
+"dataset","n_genes_tested","n_arrays","n_patients","n_case","n_SR","dupcor_consensus_rho","n_FDR05_patient","n_FDR05_dupcor","note"
+"GSE41177",21655,38,19,16,3,0.306,3564,3965,"excluded shared patients: GSE41177_SR01,GSE41177_AF02,GSE41177_AF07,GSE41177_AF08; genotype-discordant pair(s) excluded in a sensitivity fit: GSE41177_SR02"
+"GSE79768",21655,26,13,7,6,0.312,1080,1613,""
+"GSE115574",21655,59,31,15,16,0.284,28,97,"genotype-discordant pair(s) excluded in a sensitivity fit: GSE115574_SR02"
+"GSE62871",32080,16,16,7,9,NA,0,NA,"secondary (submitter matrix): 31186 genes, FDR<0.05: 0"

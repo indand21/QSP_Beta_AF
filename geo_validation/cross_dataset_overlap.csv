@@ -1,0 +1,13 @@
+patient_GSE41177,patient_GSE79768,r,group_a,group_b,sex_expr_a,sex_expr_b,sex_age_meta_a,sex_age_meta_b,lab_code_a,lab_code_b,null_max_r_opposite_sex,same_patient_call
+GSE41177_AF02,GSE79768_AF19,0.593,AF,AF,female,female,female/47Y,female/47,19,19,0.248,"YES: identity r above all opposite-sex pairs; same group, sex and age; same lab code in CEL file names"
+GSE41177_AF07,GSE79768_AF32,0.528,AF,AF,female,female,female/32Y,female/32,,32,0.248,"YES: identity r above all opposite-sex pairs; same group, sex and age"
+GSE41177_AF08,GSE79768_AF34,0.478,AF,AF,male,male,male/43Y,male/43,,34,0.248,"YES: identity r above all opposite-sex pairs; same group, sex and age"
+GSE41177_SR01,GSE79768_SR76,0.425,SR,SR,female,female,female/62Y,female/62,76,76,0.248,"YES: identity r above all opposite-sex pairs; same group, sex and age; same lab code in CEL file names"
+GSE41177_AF08,GSE79768_SR15,0.377,AF,SR,male,male,male/43Y,male/60,,15,0.248,
+GSE41177_AF13,GSE79768_SR39,0.309,AF,SR,male,male,male/51Y,male/33,53,39,0.248,
+GSE41177_AF16,GSE79768_SR92,0.268,AF,SR,female,female,female/59Y,female/76,69,92,0.248,
+GSE41177_AF06,GSE79768_AF20,0.253,AF,AF,male,male,male/64Y,male/46,27,20,0.248,
+GSE41177_AF07,GSE79768_SR15,0.248,AF,SR,female,male,female/32Y,male/60,,15,0.248,
+GSE41177_AF11,GSE79768_SR15,0.222,AF,SR,male,male,male/66Y,male/60,,15,0.248,
+GSE41177_AF14,GSE79768_AF19,0.221,AF,AF,female,female,female/65Y,female/47,54,19,0.248,
+GSE41177_AF04,GSE79768_SR42,0.207,AF,SR,female,female,female/71Y,female/74,25,42,0.248,

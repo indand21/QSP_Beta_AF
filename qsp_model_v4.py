@@ -34,10 +34,13 @@ Version 4.1 Updates:
 Version 4.0 Updates:
 - Comprehensive Inflammation Module (NF-κB pathway, cytokine network)
 - Drug-specific anti-inflammatory parameters for all 5 beta-blockers
-- Metoprolol's unique neutrophil-stunning mechanism (β-arrestin2 biased agonism)
+- Metoprolol's neutrophil stunning (assigned efficacy; ADRB1-dependent in the cited mouse
+  studies). The separate 'beta_arrestin2_bias' parameter is a modelling label for an assumed
+  additional NF-κB suppression, not a demonstrated mechanism
 - NLRP3 inflammasome pathway (carvedilol-specific inhibition)
 - Inflammation → Electrophysiology coupling (Cx43, ion channels)
-- ROS-inflammation crosstalk (bidirectional)
+- ROS → inflammation coupling (one-way: ROS raise NF-κB/NLRP3 activity; the reverse arm,
+  inflammation → NOX2, is not computed; see Supplementary Methods S1)
 - State-specific inflammatory parameters
 
 Author: Clinical Pharmacology Research
@@ -89,7 +92,7 @@ class DrugParameters:
     il10_induction: float = 0.0  # IL-10 (anti-inflammatory) induction
     nlrp3_inhibition: float = 0.0  # NLRP3 inflammasome inhibition
     neutrophil_stunning: float = 0.0  # Metoprolol-specific neutrophil effect
-    beta_arrestin2_bias: float = 0.0  # β-arrestin2 biased agonism
+    beta_arrestin2_bias: float = 0.0  # modelling label: assumed additional NF-κB suppression
     cox2_suppression: float = 0.0  # COX-2 suppression
     adhesion_molecule_reduction: float = 0.0  # VCAM-1, ICAM-1, E-selectin
 
@@ -166,14 +169,14 @@ DRUGS = {
         # V3.0 - No direct antioxidant
         nox2_suppression=0.0, metabolite_fraction=0.0, metabolite_ao_potency=1.0,
         # V4.0 Anti-Inflammatory - UNIQUE NEUTROPHIL STUNNING
-        nfkb_inhibition=0.35,  # Via β-arrestin2 pathway
+        nfkb_inhibition=0.35,  # assumed
         tnf_reduction=0.30,
         il1b_reduction=0.35,
         il6_reduction=0.30,
         il10_induction=0.20,
         nlrp3_inhibition=0.15,
         neutrophil_stunning=0.60,  # UNIQUE - 60% neutrophil stunning (Nature Comms 2017)
-        beta_arrestin2_bias=0.55,  # Strong β-arrestin2 biased agonism
+        beta_arrestin2_bias=0.55,  # assumed additional NF-κB suppression (modelling label)
         cox2_suppression=0.20,
         adhesion_molecule_reduction=0.35,
         # V4.1 Dosing: 100 mg BID
@@ -227,7 +230,7 @@ DRUGS = {
         il10_induction=0.0,
         nlrp3_inhibition=0.0,
         neutrophil_stunning=0.0,  # Explicitly NO effect in β-ARR2 studies
-        beta_arrestin2_bias=0.0,  # No biased agonism
+        beta_arrestin2_bias=0.0,  # none assigned
         cox2_suppression=0.05,
         adhesion_molecule_reduction=0.05,
         # V4.1 Dosing: Continuous IV infusion (100 mcg/kg/min)
@@ -642,7 +645,8 @@ class QSPModelV4:
         nfkb_inhibition = d.nfkb_inhibition * beta_occ + 0.1 * alpha_occ
         nfkb_inhibition = np.minimum(nfkb_inhibition, 0.7)  # Max 70% inhibition
         
-        # β-arrestin2 biased agonism provides additional NF-κB suppression (metoprolol)
+        # 'beta_arrestin2_bias': assumed additional NF-κB suppression, largest for metoprolol
+        # (a modelling label; the cited studies do not show beta-arrestin2-biased agonism)
         beta_arr2_inhibition = d.beta_arrestin2_bias * beta_occ * 0.4
         
         # Net NF-κB activity
@@ -1163,10 +1167,10 @@ def print_inflammation_comparison(results: Dict):
     print("\n" + "-"*100)
     print("Key Mechanistic Distinctions:")
     print("  * Carvedilol: Strongest NF-kB + NLRP3 inhibition, highest IL-10 induction")
-    print("  * Metoprolol: UNIQUE 60% neutrophil stunning via beta-arrestin2 biased agonism")
+    print("  * Metoprolol: 60% neutrophil stunning (assigned; ADRB1-dependent in the cited mouse studies)")
     print("  * Bisoprolol: Moderate anti-inflammatory, strongest hsCRP reduction (clinical)")
     print("  * Propranolol: Weak anti-inflammatory (did NOT reduce infarct size like metoprolol)")
-    print("  * Esmolol: Minimal anti-inflammatory (explicitly NO beta-arrestin2 effect)")
+    print("  * Esmolol: minimal anti-inflammatory efficacy assigned")
 
 
 # =============================================================================
